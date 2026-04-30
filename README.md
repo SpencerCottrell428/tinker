@@ -70,4 +70,6 @@ cmake --build build -j
 
 ## License
 
-MIT (or your preferred license)
+MIT 
+
+Built By Spencer Cottrell 
