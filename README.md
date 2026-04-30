@@ -1,30 +1,33 @@
 # Anti-Gravity Propulsion Simulator (C++)
 
-A high-energy, gravity-defying particle propulsion simulation in modern C++ with SFML rendering.
+A cinematic, gravity-defying particle propulsion sandbox built with modern C++ and SFML.
 
-This project is designed to feel cinematic and interactive: thousands of particles accelerate upward under anti-gravity, repel each other into fluid-like streams, and respond to mouse-driven attractor/repulsor fields in real time.
+The sim is designed for experimentation: tune anti-gravity, turbulence, and repulsion live; paint force fields with your mouse; switch visual modes; and push particle counts up/down in real time.
 
-## Features
+## Quick Start
 
-- **Anti-gravity field physics** with adjustable upward acceleration.
-- **Pairwise particle repulsion** for emergent propulsion patterns.
-- **Interactive control field**:
-  - Left mouse = gravitic attractor well
-  - Right mouse = anti-gravity pulse source
-- **Cinematic additive rendering** with persistent trail layer.
-- **Live HUD + tuning controls** to shape behavior while running.
-- **Portable CMake build** that fetches SFML automatically.
+### 1) Clone and run (fastest path)
 
-## Controls
+```bash
+git clone https://github.com/colonel1223/tinker.git
+cd tinker
+chmod +x quick_launch.sh
+./quick_launch.sh
+```
 
-- `W / S` - Decrease / increase gravity (more negative = stronger anti-gravity)
-- `A / D` - Decrease / increase repulsion strength
-- `Q / E` - Decrease / increase turbulence
-- `Mouse Left` - Attractor field
-- `Mouse Right` - Repulsor pulse field
-- `Esc` - Quit
+### 2) Run again later
 
-## Build (macOS/Linux)
+From inside `tinker`:
+
+```bash
+./quick_launch.sh
+```
+
+`quick_launch.sh` automatically configures CMake, builds to `build/`, and launches `antigravity_sim`.
+
+## Manual Build
+
+### macOS / Linux
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -32,7 +35,7 @@ cmake --build build -j
 ./build/antigravity_sim
 ```
 
-## Build (Windows, PowerShell)
+### Windows (PowerShell)
 
 ```powershell
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
@@ -40,33 +43,47 @@ cmake --build build --config Release
 .\build\Release\antigravity_sim.exe
 ```
 
-## Simulation Notes
+## Interactive Controls
 
-The simulation combines:
+- `W / S` - stronger/weaker anti-gravity
+- `A / D` - decrease/increase particle repulsion
+- `Q / E` - decrease/increase turbulence
+- `Mouse Left` - attractor well
+- `Mouse Right` - repulsor field
+- `Mouse Middle` - radial shockwave pulse
+- `Space` - pause / resume
+- `R` - reset to default scene
+- `T` - cycle trail persistence
+- `C` - toggle thermal/rainbow color mode
+- `+ / -` - add/remove particles live
+- `Esc` - quit
 
-1. **Global anti-gravity acceleration**: every particle gets an upward acceleration term.
-2. **Short-range soft repulsion**: nearby particles push apart with distance-based falloff.
-3. **Mouse-driven local fields**: user-injected attractor or repulsor forces shape coherent streams.
-4. **Drag + boundary damping**: keeps the system stable and visually smooth.
-5. **Low-amplitude turbulence**: introduces controlled randomness to avoid rigid symmetry.
+## Feature Highlights
 
-The result is a stylized “propulsion lab” where field tuning creates dramatically different motion regimes: calm levitation, filament jets, turbulent thrusters, and bloom-like pressure bursts.
+- Real-time anti-gravity particle dynamics
+- Short-range soft-body repulsion for fluid-like motion
+- Interactive force-field sculpting with mouse input
+- Additive glow rendering with persistent trails
+- Live HUD telemetry (FPS, particle count, physics values)
+- Runtime tuning for different motion regimes and visuals
 
-## Performance
+## Physics Model
 
-- Default particle count: **1600**
-- Target display style: **high FPS with VSync**
-- If needed, reduce particle count in `src/main.cpp` (`Simulator sim(1600);`).
+Each frame combines:
 
-## Repository Usage
+1. Global upward acceleration (anti-gravity)
+2. Local pairwise repulsion with distance falloff
+3. User-injected attractor/repulsor fields
+4. Drag and wall damping for stability
+5. Small stochastic turbulence for natural variation
 
-```bash
-git clone https://github.com/colonel1223/tinker.git
-cd tinker
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j
-./build/antigravity_sim
-```
+This produces visually distinct behaviors from calm levitation to energetic propulsion plumes and turbulent blooms.
+
+## Performance Notes
+
+- Default particle count: `1600`
+- VSync enabled for smooth output
+- If needed, lower default particle count in `src/main.cpp`
 
 ## License
 
