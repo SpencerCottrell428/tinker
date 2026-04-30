@@ -1,4 +1,4 @@
-# Kavan-Style Anti-Gravity Propulsion Simulator (C++)
+# Anti-Gravity Propulsion Simulator (C++)
 
 A high-energy, gravity-defying particle propulsion simulation in modern C++ with SFML rendering.
 
